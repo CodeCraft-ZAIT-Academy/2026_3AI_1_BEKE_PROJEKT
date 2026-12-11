@@ -9,7 +9,7 @@ export const MACHINES: Machine[] = [
     id: 1,
     name: 'Fruit Classic',
     theme: 'A traditional slot with fruit and lucky sevens.',
-    symbols: ['🍒', '🍋', '🍊', '🍉', '🔔', '7️⃣'],
+    symbols: ['cherry', 'lemon', 'bar', 'melon', 'bell', 'seven'],
     reels: [
       [7, 7, 7, 3, 3, 2],
       [7, 7, 7, 3, 3, 3],

@@ -19,9 +19,9 @@
         </div>
 
         <div class="window" aria-hidden="true">
-          <span>{{ m.symbols[3] }}</span>
-          <span>{{ m.symbols[5] }}</span>
-          <span>{{ m.symbols[4] }}</span>
+          <span><app-slot-symbol [symbol]="m.symbols[3]" /></span>
+          <span><app-slot-symbol [symbol]="m.symbols[5]" /></span>
+          <span><app-slot-symbol [symbol]="m.symbols[4]" /></span>
           <i class="line"></i>
         </div>
 

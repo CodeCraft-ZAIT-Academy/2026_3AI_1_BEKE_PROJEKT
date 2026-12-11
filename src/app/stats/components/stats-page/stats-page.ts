@@ -1,13 +1,14 @@
 import { Component, computed, inject } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { SlotSymbol } from '../../../shared/components/slot-symbol/slot-symbol';
 import { HistoryService } from '../../../history/services/history.service';
 import { MachineService } from '../../../machines/services/machine.service';
 import { summarize } from '../../utils/summarize';
 import { computeParSheet } from '../../../machines/engine/slot-engine';
 
 @Component({
-  imports: [DecimalPipe, RouterLink],
+  imports: [DecimalPipe, RouterLink, SlotSymbol],
   selector: 'app-stats-page',
   styleUrl: './stats-page.css',
   templateUrl: './stats-page.html',

@@ -1,10 +1,12 @@
 import { Component, DestroyRef, computed, inject, input, linkedSignal, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { SlotSymbol } from '../../../shared/components/slot-symbol/slot-symbol';
 import { MachineService } from '../../services/machine.service';
 import { WalletService } from '../../../shared/services/wallet.service';
 import { HistoryService } from '../../../history/services/history.service';
 import { Machine, VOLATILITY_LABELS } from '../../models/machine';
+import { symbolLabel } from '../../data/symbol-art';
 import {
   REEL_COUNT,
   SpinOutcome,
@@ -34,7 +36,7 @@ interface ReelView {
 }
 
 @Component({
-  imports: [RouterLink, DecimalPipe],
+  imports: [RouterLink, DecimalPipe, SlotSymbol],
   selector: 'app-machine-play',
   styleUrl: './machine-play.css',
   templateUrl: './machine-play.html',
@@ -94,6 +96,7 @@ export class MachinePlay {
   });
 
   protected readonly volatilityLabels = VOLATILITY_LABELS;
+  protected readonly symbolLabel = symbolLabel;
 
   /** Bulbs around the machine sign. */
   protected readonly bulbs = Array.from({ length: 16 });
@@ -109,7 +112,7 @@ export class MachinePlay {
     if (outcome && outcome.win > 0) {
       const label = this.bigWin() ? 'Big win' : 'Win';
       const count = outcome.kind === 'triple' ? 3 : 2;
-      return `${label} ${outcome.win} · ${count}× ${outcome.line[0]}`;
+      return `${label} ${outcome.win} · ${count}× ${symbolLabel(outcome.line[0])}`;
     }
     if (!this.wallet.canAfford(this.bet())) {
       return 'Not enough credits';

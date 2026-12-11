@@ -1,12 +1,13 @@
 import { Component, computed, inject } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { SlotSymbol } from '../../../shared/components/slot-symbol/slot-symbol';
 import { MachineService } from '../../services/machine.service';
 import { VOLATILITY_LABELS } from '../../models/machine';
 import { computeParSheet } from '../../engine/slot-engine';
 
 @Component({
-  imports: [RouterLink, DecimalPipe],
+  imports: [RouterLink, DecimalPipe, SlotSymbol],
   selector: 'app-machine-list',
   styleUrl: './machine-list.css',
   templateUrl: './machine-list.html',

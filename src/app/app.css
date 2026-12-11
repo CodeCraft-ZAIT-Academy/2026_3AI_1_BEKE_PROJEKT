@@ -105,6 +105,10 @@ main {
   color: #c9a98c;
 }
 
+.foot p {
+  margin: 0.2rem 0;
+}
+
 @media (max-width: 760px) {
   .topbar-inner {
     flex-wrap: wrap;

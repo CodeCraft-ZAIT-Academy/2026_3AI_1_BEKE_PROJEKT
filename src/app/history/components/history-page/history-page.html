@@ -36,7 +36,7 @@
             <td>{{ machineName(spin.machineId) }}</td>
             <td class="line">
               @for (symbol of spin.result; track $index) {
-                <span>{{ symbol }}</span>
+                <span><app-slot-symbol [symbol]="symbol" /></span>
               }
             </td>
             <td class="num">{{ spin.bet }}</td>

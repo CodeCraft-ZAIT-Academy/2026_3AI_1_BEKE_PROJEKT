@@ -1,11 +1,12 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { SlotSymbol } from '../../../shared/components/slot-symbol/slot-symbol';
 import { HistoryService } from '../../services/history.service';
 import { MachineService } from '../../../machines/services/machine.service';
 
 @Component({
-  imports: [DatePipe, RouterLink],
+  imports: [DatePipe, RouterLink, SlotSymbol],
   selector: 'app-history-page',
   styleUrl: './history-page.css',
   templateUrl: './history-page.html',

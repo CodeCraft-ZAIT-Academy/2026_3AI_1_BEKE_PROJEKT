@@ -48,7 +48,7 @@
           <tr>
             <td>
               <a class="machine" [routerLink]="['/machine', row.machine.id]">
-                <span aria-hidden="true">{{ row.machine.symbols[5] }}</span>{{ row.machine.name }}
+                <span aria-hidden="true"><app-slot-symbol [symbol]="row.machine.symbols[5]" /></span>{{ row.machine.name }}
               </a>
             </td>
             <td class="num">{{ row.summary.spins }}</td>

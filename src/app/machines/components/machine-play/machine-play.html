@@ -3,6 +3,11 @@
 
   <div class="machine">
     <div class="cabinet" [class.jackpot]="bigWin()">
+      <!-- Candle light on top and light strips on the sides -->
+      <div class="candle" [class.on]="lastWin() > 0" aria-hidden="true"><i></i><i></i></div>
+      <span class="side-light left" aria-hidden="true"></span>
+      <span class="side-light right" aria-hidden="true"></span>
+
       <!-- Backlit sign with bulbs -->
       <header class="topper">
         <span class="bulbs" aria-hidden="true">
@@ -20,9 +25,13 @@
         <ul>
           @for (row of paytable(); track row.symbol) {
             <li [class.lit]="lastWin() > 0 && lastOutcome()?.line?.[0] === row.symbol">
-              <span class="syms" [attr.aria-label]="'3× ' + row.symbol">{{ row.symbol }}{{ row.symbol }}{{ row.symbol }}</span>
+              <span class="syms" [attr.aria-label]="'3× ' + symbolLabel(row.symbol)"
+                ><app-slot-symbol [symbol]="row.symbol" /><app-slot-symbol [symbol]="row.symbol" /><app-slot-symbol [symbol]="row.symbol"
+              /></span>
               <b>{{ row.triple }}</b>
-              <span class="syms" [attr.aria-label]="'2× ' + row.symbol">{{ row.symbol }}{{ row.symbol }}</span>
+              <span class="syms" [attr.aria-label]="'2× ' + symbolLabel(row.symbol)"
+                ><app-slot-symbol [symbol]="row.symbol" /><app-slot-symbol [symbol]="row.symbol"
+              /></span>
               <b>{{ row.pair || '–' }}</b>
             </li>
           }
@@ -42,7 +51,7 @@
               >
                 @for (symbol of reel.symbols; track $index; let row = $index) {
                   <div class="cell" [class.hit]="isWinningCell(r, row)">
-                    <span>{{ symbol }}</span>
+                    <app-slot-symbol [symbol]="symbol" />
                   </div>
                 }
               </div>
@@ -89,11 +98,18 @@
         }
       </div>
 
+      <!-- Speakers, coin slot and bill acceptor -->
+      <div class="service" aria-hidden="true">
+        <span class="speaker"></span>
+        <span class="slots"><i class="coin-slot"></i><i class="bill-slot"></i></span>
+        <span class="speaker"></span>
+      </div>
+
       <!-- Belly glass with artwork -->
       <div class="belly" aria-hidden="true">
-        <span class="belly-sym">{{ m.symbols[5] }}</span>
+        <app-slot-symbol class="belly-sym" [symbol]="m.symbols[5]" />
         <span class="belly-text">up to ×{{ par()?.maxMultiplier }}</span>
-        <span class="belly-sym flip">{{ m.symbols[4] }}</span>
+        <app-slot-symbol class="belly-sym flip" [symbol]="m.symbols[4]" />
       </div>
       <div class="tray" aria-hidden="true"></div>
     </div>
@@ -143,7 +159,7 @@
           <tbody>
             @for (row of paytable(); track row.symbol) {
               <tr>
-                <td class="sym">{{ row.symbol }}</td>
+                <td class="sym"><app-slot-symbol [symbol]="row.symbol" /></td>
                 @for (count of row.counts; track $index) {
                   <td class="num">{{ count }}/{{ p.reelLengths[$index] }}</td>
                 }
