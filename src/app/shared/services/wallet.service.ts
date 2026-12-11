@@ -19,7 +19,7 @@ export class WalletService {
     return amount > 0 && amount <= this.credits();
   }
 
-  /** Odpočíta stávku. Vráti false, ak na ňu nie je dosť kreditov. */
+  /** Deducts the bet. Returns false if there are not enough credits. */
   withdraw(amount: number): boolean {
     if (!this.canAfford(amount)) {
       return false;

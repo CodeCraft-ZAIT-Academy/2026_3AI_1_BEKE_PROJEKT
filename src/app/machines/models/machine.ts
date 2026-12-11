@@ -1,18 +1,18 @@
 export type Volatility = 'low' | 'medium' | 'high';
 
-/** Výplata ako násobok stávky. */
+/** Payout as a multiple of the bet. */
 export interface SymbolPay {
-  /** Prvé dva valce zľava rovnaké (tretí iný). 0 = neplatí. */
+  /** First two reels from the left match (third differs). 0 = no payout. */
   pair: number;
-  /** Všetky tri valce rovnaké. */
+  /** All three reels match. */
   triple: number;
 }
 
 export interface MachineColors {
-  /** Farby pozadia automatu (gradient). */
+  /** Cabinet paint colors (gradient). */
   from: string;
   to: string;
-  /** Zvýrazňujúca farba (žiara, rámik). */
+  /** Highlight color. */
   accent: string;
 }
 
@@ -20,14 +20,14 @@ export interface Machine {
   id: number;
   name: string;
   theme: string;
-  /** Symboly od najčastejšieho po najvzácnejší. */
+  /** Symbols from the most common to the rarest. */
   symbols: string[];
   /**
-   * Počet výskytov každého symbolu na páse každého valca – `reels[valec][symbol]`.
-   * Tieto čísla (3 × 6 = 18 neznámych) spolu s výplatnou tabuľkou určujú RTP automatu.
+   * How many times each symbol appears on each reel strip – `reels[reel][symbol]`.
+   * These numbers (3 × 6 = 18 unknowns) together with the paytable determine the machine's RTP.
    */
   reels: number[][];
-  /** Výplaty pre každý symbol, v rovnakom poradí ako `symbols`. */
+  /** Payouts for each symbol, in the same order as `symbols`. */
   paytable: SymbolPay[];
   minBet: number;
   maxBet: number;
@@ -36,7 +36,7 @@ export interface Machine {
 }
 
 export const VOLATILITY_LABELS: Record<Volatility, string> = {
-  low: 'nízka',
-  medium: 'stredná',
-  high: 'vysoká',
+  low: 'low',
+  medium: 'medium',
+  high: 'high',
 };

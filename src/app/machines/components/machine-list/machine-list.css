@@ -7,7 +7,7 @@
   gap: 2rem 1.5rem;
 }
 
-/* Malá skrinka automatu */
+/* Small machine cabinet */
 .cabinet {
   display: flex;
   flex-direction: column;
@@ -30,7 +30,7 @@
   box-shadow: 0 26px 40px rgb(0 0 0 / 0.6);
 }
 
-/* Podsvietený nápis navrchu */
+/* Backlit sign on top */
 .topper {
   position: relative;
   padding: 1.5rem 0.75rem 0.9rem;
@@ -77,7 +77,7 @@
   }
 }
 
-/* Okienko s valcami */
+/* Reel window */
 .window {
   position: relative;
   display: grid;
@@ -111,7 +111,7 @@
   opacity: 0.8;
 }
 
-/* Štítok s parametrami */
+/* Plaque with parameters */
 .plaque {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -137,7 +137,7 @@
   text-shadow: 0 0 5px rgb(255 59 47 / 0.6);
 }
 
-/* Spodný presklený panel */
+/* Lower glass panel */
 .belly {
   flex: 1;
   display: flex;
@@ -166,7 +166,7 @@
   text-shadow: 2px 2px 0 rgb(0 0 0 / 0.6);
 }
 
-/* Tlačidlo */
+/* Button */
 .play {
   margin: 0.9rem;
   padding: 0.7rem;

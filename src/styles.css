@@ -1,4 +1,4 @@
-/* ===== Lucky Reels – kasínová sála so skutočnými automatmi ===== */
+/* ===== Lucky Reels – a casino floor with real slot machines ===== */
 
 :root {
   --wall: #4a0f16;
@@ -33,7 +33,7 @@ body {
   color: var(--cream);
   font: 400 16px/1.45 var(--ui);
   background-color: var(--wall);
-  /* tapeta s kosoštvorcovým vzorom */
+  /* wallpaper with a diamond pattern */
   background-image:
     linear-gradient(180deg, rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.45)),
     repeating-linear-gradient(45deg, rgb(0 0 0 / 0.14) 0 2px, transparent 2px 26px),
@@ -52,7 +52,7 @@ h3 {
   font-weight: 400;
 }
 
-/* Nadpis stránky ako maľovaný nápis */
+/* Page title like a painted sign */
 .page-title {
   font: 400 clamp(1.9rem, 4vw, 2.6rem) / 1.05 var(--sign);
   color: var(--cream);
@@ -69,7 +69,7 @@ h3 {
   color: #e6cfb5;
 }
 
-/* Papierová karta (výpisy, technický list, nastavenia) */
+/* Paper card (statements, technical sheet, settings) */
 .plate {
   padding: 1.25rem 1.4rem;
   color: var(--ink);
@@ -90,7 +90,7 @@ h3 {
   color: #d9bfa4;
 }
 
-/* Číslice ako na LED displeji automatu */
+/* Digits like on a slot machine LED display */
 .led {
   font-family: var(--digits);
   font-size: 1.35em;
@@ -116,7 +116,7 @@ h3 {
   color: var(--red);
 }
 
-/* Fyzické tlačidlá */
+/* Physical buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -189,7 +189,7 @@ select {
   box-shadow: inset 0 0 0 2px #cdbf9f, 0 3px 6px rgb(0 0 0 / 0.25);
 }
 
-/* Tabuľka ako výpis z písacieho stroja */
+/* Table like a typewriter printout */
 .ledger {
   width: 100%;
   border-collapse: collapse;

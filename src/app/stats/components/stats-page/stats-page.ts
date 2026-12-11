@@ -18,7 +18,7 @@ export class StatsPage {
 
   protected readonly overall = computed(() => summarize(this.history.all()));
 
-  /** Súhrn pre každý automat, na ktorom sa hralo. Najhranejší prvý. */
+  /** Summary for every machine that was played. Most played first. */
   protected readonly perMachine = computed(() => {
     const spins = this.history.all();
     return this.machineService

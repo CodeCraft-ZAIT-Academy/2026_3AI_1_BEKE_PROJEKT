@@ -1,14 +1,14 @@
 import { Machine } from '../models/machine';
 
 /**
- * Pásy valcov a výplatné tabuľky boli vyladené tak, aby automat vracal 95,5 – 96,6 % stávok (RTP),
- * podobne ako skutočné automaty. Presné hodnoty počíta `computeParSheet` v slot-engine.ts.
+ * Reel strips and paytables are tuned so that each machine returns 95.5–96.6 % of bets (RTP),
+ * like real slot machines. The exact values are computed by `computeParSheet` in slot-engine.ts.
  */
 export const MACHINES: Machine[] = [
   {
     id: 1,
-    name: 'Ovocná klasika',
-    theme: 'Tradičný automat s ovocím a sedmičkami.',
+    name: 'Fruit Classic',
+    theme: 'A traditional slot with fruit and lucky sevens.',
     symbols: ['🍒', '🍋', '🍊', '🍉', '🔔', '7️⃣'],
     reels: [
       [7, 7, 7, 3, 3, 2],
@@ -30,8 +30,8 @@ export const MACHINES: Machine[] = [
   },
   {
     id: 2,
-    name: 'Zlatý faraón',
-    theme: 'Poklady starovekého Egypta.',
+    name: 'Golden Pharaoh',
+    theme: 'Treasures of ancient Egypt.',
     symbols: ['🐍', '🦂', '🏺', '🪲', '👁️', '👑'],
     reels: [
       [9, 8, 8, 5, 3, 1],
@@ -53,8 +53,8 @@ export const MACHINES: Machine[] = [
   },
   {
     id: 3,
-    name: 'Diamantová baňa',
-    theme: 'Kopanie drahokamov pre odvážnych.',
+    name: 'Diamond Mine',
+    theme: 'Gem digging for the brave.',
     symbols: ['🪨', '⛏️', '💰', '🔷', '🔶', '💎'],
     reels: [
       [11, 9, 7, 3, 2, 1],
@@ -76,8 +76,8 @@ export const MACHINES: Machine[] = [
   },
   {
     id: 4,
-    name: 'Vesmírna jazda',
-    theme: 'Let medzi planétami a hviezdami.',
+    name: 'Space Ride',
+    theme: 'A flight among planets and stars.',
     symbols: ['☄️', '🌙', '🪐', '👽', '🚀', '⭐'],
     reels: [
       [9, 7, 7, 4, 2, 1],

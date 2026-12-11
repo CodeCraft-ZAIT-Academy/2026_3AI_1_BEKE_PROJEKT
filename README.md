@@ -1,13 +1,13 @@
 # Lucky Reels
 
-Simulátor hracích automatov s virtuálnymi kreditmi (bez skutočných peňazí).
-Polročný projekt z Angularu.
+A slot machine simulator with virtual credits (no real money).
+Semester project in Angular.
 
-## Spustenie
+## Getting started
 
 ```bash
 npm install
 npm start
 ```
 
-Aplikácia beží na http://localhost:4200.
+The app runs at http://localhost:4200.

@@ -1,17 +1,17 @@
 import { Machine } from '../models/machine';
 
 export const REEL_COUNT = 3;
-/** Koľko symbolov z každého valca je vidieť (nad čiarou, na čiare, pod čiarou). */
+/** How many symbols of each reel are visible (above, on and below the payline). */
 export const VISIBLE_ROWS = 3;
 
 export type WinKind = 'triple' | 'pair' | 'none';
 
 export interface SpinOutcome {
-  /** Pozícia na páse, kde sa každý valec zastavil (symbol na výhernej čiare). */
+  /** Strip position where each reel stopped (the symbol on the payline). */
   stops: number[];
-  /** Viditeľné symboly každého valca zhora nadol. */
+  /** Visible symbols of each reel, top to bottom. */
   window: string[][];
-  /** Symboly na výhernej čiare (stredný riadok). */
+  /** Symbols on the payline (middle row). */
   line: string[];
   multiplier: number;
   win: number;
@@ -19,22 +19,22 @@ export interface SpinOutcome {
 }
 
 export interface ParSheet {
-  /** Return to Player – aká časť stávok sa dlhodobo vráti vo výhrach (0 – 1). */
+  /** Return to Player – the share of bets paid back as wins in the long run (0–1). */
   rtp: number;
-  /** Pravdepodobnosť, že spin niečo vyplatí (0 – 1). */
+  /** Probability that a spin pays anything (0–1). */
   hitFrequency: number;
-  /** Smerodajná odchýlka výplaty v násobkoch stávky – miera volatility. */
+  /** Standard deviation of the payout in bet multiples – a measure of volatility. */
   standardDeviation: number;
-  /** Počet zastávok na páse každého valca. */
+  /** Number of stops on each reel strip. */
   reelLengths: number[];
-  /** Počet všetkých možných kombinácií zastávok. */
+  /** Number of all possible stop combinations. */
   totalCombinations: number;
   maxMultiplier: number;
 }
 
-/* ---------- Pásy valcov ---------- */
+/* ---------- Reel strips ---------- */
 
-/** Deterministický generátor náhodných čísel – pásy musia mať vždy rovnaké poradie symbolov. */
+/** Deterministic random generator – the strips must always have the same symbol order. */
 function seededRandom(seed: number): () => number {
   let a = seed >>> 0;
   return () => {
@@ -46,7 +46,7 @@ function seededRandom(seed: number): () => number {
   };
 }
 
-/** Poskladá pás valca podľa počtov symbolov a pevne ho zamieša. */
+/** Builds a reel strip from the symbol counts and shuffles it in a fixed way. */
 export function buildStrip(symbols: string[], counts: number[], seed: number): string[] {
   const strip = symbols.flatMap((symbol, i) => Array<string>(counts[i]).fill(symbol));
   const random = seededRandom(seed);
@@ -70,7 +70,7 @@ export function getStrips(machine: Machine): string[][] {
   return strips;
 }
 
-/** Symbol na páse s pretočením cez koniec (pás je kruh). */
+/** Symbol on the strip, wrapping around the end (the strip is a loop). */
 export function symbolAt(strip: string[], position: number): string {
   const n = strip.length;
   return strip[((position % n) + n) % n];
@@ -80,11 +80,11 @@ export function windowAt(strip: string[], stop: number): string[] {
   return [symbolAt(strip, stop - 1), symbolAt(strip, stop), symbolAt(strip, stop + 1)];
 }
 
-/* ---------- Generátor náhodných čísel ---------- */
+/* ---------- Random number generator ---------- */
 
 /**
- * Rovnomerné náhodné celé číslo 0 … max-1 z kryptografického generátora.
- * Odmietanie hodnôt na konci rozsahu zabraňuje tomu, aby niektoré čísla padali častejšie.
+ * Uniform random integer 0 … max-1 from the cryptographic generator.
+ * Rejecting values at the end of the range keeps some numbers from coming up more often.
  */
 export function randomInt(max: number): number {
   const limit = Math.floor(0x100000000 / max) * max;
@@ -95,9 +95,9 @@ export function randomInt(max: number): number {
   return buffer[0] % max;
 }
 
-/* ---------- Výhry ---------- */
+/* ---------- Wins ---------- */
 
-/** Vyhodnotí výhernú čiaru zľava doprava. */
+/** Evaluates the payline from left to right. */
 export function evaluateLine(machine: Machine, line: string[]): { multiplier: number; kind: WinKind } {
   const [a, b, c] = line.map((symbol) => machine.symbols.indexOf(symbol));
   if (a === b && b === c) {
@@ -118,14 +118,14 @@ export function spin(machine: Machine, bet: number, rng: (max: number) => number
   return { stops, window, line, multiplier, win: bet * multiplier, kind };
 }
 
-/* ---------- PAR sheet (matematika automatu) ---------- */
+/* ---------- PAR sheet (machine math) ---------- */
 
 /**
- * Spočíta presné RTP, frekvenciu výhier a volatilitu prejdením všetkých kombinácií symbolov.
+ * Computes the exact RTP, hit frequency and volatility by going through every symbol combination.
  *
- * Pravdepodobnosť kombinácie (a, b, c) = (n₁(a) / L₁) · (n₂(b) / L₂) · (n₃(c) / L₃),
- * kde nᵢ(s) je počet symbolu s na páse valca i a Lᵢ je dĺžka pásu.
- * RTP = Σ P(kombinácia) · výplata(kombinácia).
+ * Probability of combination (a, b, c) = (n₁(a) / L₁) · (n₂(b) / L₂) · (n₃(c) / L₃),
+ * where nᵢ(s) is the count of symbol s on reel strip i and Lᵢ is the strip length.
+ * RTP = Σ P(combination) · payout(combination).
  */
 export function computeParSheet(machine: Machine): ParSheet {
   const reelLengths = machine.reels.map((counts) => counts.reduce((sum, n) => sum + n, 0));

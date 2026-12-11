@@ -7,11 +7,11 @@ import { SettingsPage } from './settings/components/settings-page/settings-page'
 import { NotFound } from './shared/components/not-found/not-found';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'automaty', pathMatch: 'full' },
-  { path: 'automaty', component: MachineList, title: 'Automaty' },
-  { path: 'automat/:id', component: MachinePlay, title: 'Hra' },
-  { path: 'historia', component: HistoryPage, title: 'História' },
-  { path: 'statistiky', component: StatsPage, title: 'Štatistiky' },
-  { path: 'nastavenia', component: SettingsPage, title: 'Nastavenia' },
-  { path: '**', component: NotFound, title: 'Stránka neexistuje' },
+  { path: '', redirectTo: 'machines', pathMatch: 'full' },
+  { path: 'machines', component: MachineList, title: 'Slot Machines' },
+  { path: 'machine/:id', component: MachinePlay, title: 'Play' },
+  { path: 'history', component: HistoryPage, title: 'History' },
+  { path: 'stats', component: StatsPage, title: 'Statistics' },
+  { path: 'settings', component: SettingsPage, title: 'Settings' },
+  { path: '**', component: NotFound, title: 'Page Not Found' },
 ];

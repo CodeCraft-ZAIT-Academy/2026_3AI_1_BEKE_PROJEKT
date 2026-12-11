@@ -1,4 +1,4 @@
-/** Bezpečné čítanie a zápis do localStorage (napr. v súkromnom okne môže zlyhať). */
+/** Safe reading and writing of localStorage (it can fail, e.g. in a private window). */
 export function loadFromStorage<T>(key: string, fallback: T): T {
   try {
     const raw = localStorage.getItem(key);
@@ -12,6 +12,6 @@ export function saveToStorage<T>(key: string, value: T): void {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    // Ak sa uložiť nedá, aplikácia funguje ďalej len v pamäti.
+    // If saving is not possible, the app keeps working in memory only.
   }
 }

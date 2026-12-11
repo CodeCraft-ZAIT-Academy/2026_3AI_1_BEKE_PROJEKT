@@ -1,38 +1,38 @@
 <header class="page-head">
-  <h1 class="page-title">História</h1>
-  <p>Každé zatočenie, ktoré si odohral.</p>
+  <h1 class="page-title">History</h1>
+  <p>Every spin you have played.</p>
 </header>
 
 @if (hasAnySpins()) {
   <div class="toolbar">
     <label>
-      <span>Automat</span>
+      <span>Machine</span>
       <select (change)="onFilterChange($event)">
-        <option value="0">Všetky</option>
+        <option value="0">All</option>
         @for (machine of machines(); track machine.id) {
           <option [value]="machine.id">{{ machine.name }}</option>
         }
       </select>
     </label>
-    <span class="count"><span class="led">{{ spins().length }}</span> spinov</span>
+    <span class="count"><span class="led">{{ spins().length }}</span> spins</span>
   </div>
 
   <div class="plate table-wrap">
     <table class="ledger">
       <thead>
         <tr>
-          <th scope="col">Čas</th>
-          <th scope="col">Automat</th>
-          <th scope="col">Čiara</th>
-          <th scope="col" class="num">Stávka</th>
-          <th scope="col" class="num">Výhra</th>
-          <th scope="col" class="num">Bilancia</th>
+          <th scope="col">Time</th>
+          <th scope="col">Machine</th>
+          <th scope="col">Payline</th>
+          <th scope="col" class="num">Bet</th>
+          <th scope="col" class="num">Win</th>
+          <th scope="col" class="num">Net</th>
         </tr>
       </thead>
       <tbody>
         @for (spin of spins(); track spin.id) {
           <tr [class.won]="spin.win > 0">
-            <td class="date">{{ spin.date | date: 'd. M. HH:mm:ss' }}</td>
+            <td class="date">{{ spin.date | date: 'MMM d, HH:mm:ss' }}</td>
             <td>{{ machineName(spin.machineId) }}</td>
             <td class="line">
               @for (symbol of spin.result; track $index) {
@@ -47,7 +47,7 @@
           </tr>
         } @empty {
           <tr>
-            <td colspan="6" class="muted">Na tomto automate si ešte nehral.</td>
+            <td colspan="6" class="muted">You have not played this machine yet.</td>
           </tr>
         }
       </tbody>
@@ -56,7 +56,7 @@
 } @else {
   <div class="plate empty">
     <span class="empty-icon" aria-hidden="true">🎰</span>
-    <p>Zatiaľ si neodohral žiadny spin.</p>
-    <a class="btn gold" routerLink="/automaty">Vybrať automat</a>
+    <p>You have not played any spins yet.</p>
+    <a class="btn gold" routerLink="/machines">Pick a machine</a>
   </div>
 }

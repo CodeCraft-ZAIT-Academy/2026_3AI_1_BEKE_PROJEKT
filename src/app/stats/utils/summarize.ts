@@ -4,11 +4,11 @@ export interface SpinSummary {
   spins: number;
   totalBet: number;
   totalWin: number;
-  /** Výhry mínus stávky. */
+  /** Wins minus bets. */
   net: number;
-  /** Koľko percent stávok sa vrátilo vo výhrach. */
+  /** Percentage of bets paid back as wins. */
   returnPercent: number;
-  /** Počet spinov, kde výhra bola väčšia ako stávka. */
+  /** Number of spins where the win was bigger than the bet. */
   winningSpins: number;
   winRatePercent: number;
   biggestWin: number;

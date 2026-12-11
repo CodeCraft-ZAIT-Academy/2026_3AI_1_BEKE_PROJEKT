@@ -16,7 +16,7 @@ export class HistoryPage {
 
   protected readonly machines = this.machineService.all;
 
-  /** 0 = všetky automaty */
+  /** 0 = all machines */
   protected readonly machineFilter = signal(0);
 
   protected readonly spins = computed(() => {
@@ -28,7 +28,7 @@ export class HistoryPage {
   protected readonly hasAnySpins = computed(() => this.history.all().length > 0);
 
   protected machineName(id: number): string {
-    return this.machineService.getById(id)?.name ?? `Automat č. ${id}`;
+    return this.machineService.getById(id)?.name ?? `Machine #${id}`;
   }
 
   protected onFilterChange(event: Event): void {

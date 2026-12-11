@@ -13,7 +13,7 @@
   padding-top: 1.6rem;
 }
 
-/* skrutky v rohoch servisného štítku */
+/* screws in the corners of the service plate */
 .card::before,
 .card::after {
   content: '';

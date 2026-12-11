@@ -16,7 +16,7 @@ export class SettingsPage {
   protected readonly history = inject(HistoryService);
   protected readonly startingCredits = STARTING_CREDITS;
 
-  /** Akcia, ktorá čaká na potvrdenie druhým kliknutím. */
+  /** Action waiting to be confirmed with a second click. */
   protected readonly pending = signal<PendingAction>(null);
   protected readonly message = signal('');
 
@@ -33,16 +33,16 @@ export class SettingsPage {
     switch (this.pending()) {
       case 'credits':
         this.wallet.reset();
-        this.message.set(`Kredity boli nastavené na ${STARTING_CREDITS} kr.`);
+        this.message.set(`Credits were reset to ${STARTING_CREDITS}.`);
         break;
       case 'history':
         this.history.clear();
-        this.message.set('História bola vymazaná.');
+        this.message.set('History was cleared.');
         break;
       case 'all':
         this.wallet.reset();
         this.history.clear();
-        this.message.set('Hra bola resetovaná na začiatok.');
+        this.message.set('The game was reset to the start.');
         break;
     }
     this.pending.set(null);

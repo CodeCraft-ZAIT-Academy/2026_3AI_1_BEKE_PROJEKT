@@ -1,49 +1,49 @@
 <header class="page-head">
-  <h1 class="page-title">Nastavenia</h1>
-  <p>Údaje sa ukladajú iba v tomto prehliadači. Hrá sa len o virtuálne kredity bez skutočnej hodnoty.</p>
+  <h1 class="page-title">Settings</h1>
+  <p>Your data is stored in this browser only. You play for virtual credits that have no real value.</p>
 </header>
 
 <ng-template #confirmBox>
   <div class="confirm" role="alert">
-    <span>Naozaj? Nedá sa to vrátiť.</span>
-    <button type="button" class="btn ruby" (click)="confirm()">Áno</button>
-    <button type="button" class="btn" (click)="cancel()">Zrušiť</button>
+    <span>Are you sure? This cannot be undone.</span>
+    <button type="button" class="btn ruby" (click)="confirm()">Yes</button>
+    <button type="button" class="btn" (click)="cancel()">Cancel</button>
   </div>
 </ng-template>
 
 <div class="cards">
   <section class="plate card">
     <span class="icon" aria-hidden="true">🪙</span>
-    <h2>Kredity</h2>
-    <p>Zostatok <span class="led">{{ wallet.balance() }}</span>. Reset ho nastaví na {{ startingCredits }}.</p>
+    <h2>Credits</h2>
+    <p>Balance <span class="led">{{ wallet.balance() }}</span>. A reset sets it to {{ startingCredits }}.</p>
     @if (pending() === 'credits') {
       <ng-container [ngTemplateOutlet]="confirmBox" />
     } @else {
-      <button type="button" class="btn gold" (click)="ask('credits')">Resetovať kredity</button>
+      <button type="button" class="btn gold" (click)="ask('credits')">Reset credits</button>
     }
   </section>
 
   <section class="plate card">
     <span class="icon" aria-hidden="true">📜</span>
-    <h2>História</h2>
-    <p>Uložených spinov <span class="led">{{ history.all().length }}</span>. Vymažú sa aj štatistiky.</p>
+    <h2>History</h2>
+    <p>Saved spins <span class="led">{{ history.all().length }}</span>. Statistics are cleared too.</p>
     @if (pending() === 'history') {
       <ng-container [ngTemplateOutlet]="confirmBox" />
     } @else {
       <button type="button" class="btn" (click)="ask('history')" [disabled]="history.all().length === 0">
-        Vymazať históriu
+        Clear history
       </button>
     }
   </section>
 
   <section class="plate card danger">
     <span class="icon" aria-hidden="true">🔄</span>
-    <h2>Začať odznova</h2>
-    <p>Resetuje kredity aj históriu naraz.</p>
+    <h2>Start over</h2>
+    <p>Resets both credits and history at once.</p>
     @if (pending() === 'all') {
       <ng-container [ngTemplateOutlet]="confirmBox" />
     } @else {
-      <button type="button" class="btn ruby" (click)="ask('all')">Resetovať všetko</button>
+      <button type="button" class="btn ruby" (click)="ask('all')">Reset everything</button>
     }
   </section>
 </div>

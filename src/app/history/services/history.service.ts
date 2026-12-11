@@ -8,7 +8,7 @@ const STORAGE_KEY = 'lucky-reels.history';
 export class HistoryService {
   private readonly spins = signal<Spin[]>(loadFromStorage<Spin[]>(STORAGE_KEY, []));
 
-  /** Všetky spiny, najnovší prvý. */
+  /** All spins, newest first. */
   readonly all = this.spins.asReadonly();
 
   constructor() {

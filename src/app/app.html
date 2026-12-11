@@ -1,19 +1,19 @@
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="logo" routerLink="/" aria-label="Lucky Reels – domov">
+    <a class="logo" routerLink="/" aria-label="Lucky Reels – home">
       <span class="logo-seven" aria-hidden="true">7</span>
       <span class="logo-text">Lucky Reels</span>
     </a>
 
-    <nav aria-label="Hlavná navigácia">
-      <a routerLink="/automaty" routerLinkActive="active">Herná sála</a>
-      <a routerLink="/historia" routerLinkActive="active">História</a>
-      <a routerLink="/statistiky" routerLinkActive="active">Štatistiky</a>
-      <a routerLink="/nastavenia" routerLinkActive="active">Nastavenia</a>
+    <nav aria-label="Main navigation">
+      <a routerLink="/machines" routerLinkActive="active">Casino Floor</a>
+      <a routerLink="/history" routerLinkActive="active">History</a>
+      <a routerLink="/stats" routerLinkActive="active">Statistics</a>
+      <a routerLink="/settings" routerLinkActive="active">Settings</a>
     </nav>
 
-    <div class="wallet" aria-label="Zostatok kreditov">
-      <span>Kredit</span>
+    <div class="wallet" aria-label="Credit balance">
+      <span>Credit</span>
       <output class="led">{{ balance() }}</output>
     </div>
   </div>
@@ -23,4 +23,4 @@
   <router-outlet />
 </main>
 
-<footer class="foot">Hrá sa len o virtuálne kredity bez skutočnej hodnoty.</footer>
+<footer class="foot">Played for virtual credits only – they have no real value.</footer>
