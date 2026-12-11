@@ -1,83 +1,171 @@
 @if (machine(); as m) {
-  <a class="back" routerLink="/automaty">← Späť na automaty</a>
+  <a class="back" routerLink="/automaty">← Späť do sály</a>
 
-  <div class="layout">
-    <section class="cabinet" aria-labelledby="machine-title">
-      <h1 id="machine-title">{{ m.name }}</h1>
-      <p class="theme">{{ m.theme }}</p>
-
-      <div class="reels" [class.win]="(lastOutcome()?.win ?? 0) > 0" aria-live="polite">
-        @for (symbol of reels(); track $index) {
-          <div class="reel" [class.rolling]="spinning() && $index >= stoppedReels()">
-            {{ symbol }}
-          </div>
-        }
-      </div>
-
-      <p class="message" aria-live="polite">
-        @if (spinning()) {
-          Točí sa…
-        } @else if (lastOutcome(); as o) {
-          @if (o.kind === 'triple') {
-            🎉 Tri rovnaké! Výhra <strong>{{ o.win }} kr.</strong>
-          } @else if (o.kind === 'pair') {
-            Dva rovnaké, výhra <strong>{{ o.win }} kr.</strong>
-          } @else {
-            Tentoraz nič. Skús znova!
+  <div class="machine">
+    <div class="cabinet" [class.jackpot]="bigWin()">
+      <!-- Podsvietený nápis so žiarovkami -->
+      <header class="topper">
+        <span class="bulbs" aria-hidden="true">
+          @for (bulb of bulbs; track $index) {
+            <i></i>
           }
-        } @else {
-          Nastav stávku a zatoč.
-        }
-      </p>
+        </span>
+        <h1 class="sign">{{ m.name }}</h1>
+        <p class="sign-sub">{{ m.theme }}</p>
+      </header>
 
-      <div class="controls">
-        <div class="bet">
-          <span class="label">Stávka</span>
-          <div class="bet-row">
-            <button type="button" (click)="changeBet(-1)" [disabled]="spinning() || bet() <= m.minBet" aria-label="Znížiť stávku">−</button>
-            <output>{{ bet() }} kr.</output>
-            <button type="button" (click)="changeBet(1)" [disabled]="spinning() || bet() >= m.maxBet" aria-label="Zvýšiť stávku">+</button>
-          </div>
-          <div class="presets">
-            <button type="button" (click)="setBet(m.minBet)" [disabled]="spinning()">Min</button>
-            <button type="button" (click)="setBet(m.maxBet)" [disabled]="spinning()">Max</button>
-          </div>
-        </div>
-
-        <button type="button" class="spin" (click)="spin()" [disabled]="!canSpin()">
-          {{ spinning() ? 'Točí sa…' : 'Zatočiť' }}
-        </button>
-      </div>
-
-      @if (!spinning() && !wallet.canAfford(bet())) {
-        <div class="broke">
-          <p>Na túto stávku nemáš dosť kreditov.</p>
-          <button type="button" (click)="wallet.reset()">Doplniť na 1000 kr.</button>
-        </div>
-      }
-    </section>
-
-    <aside class="paytable" aria-labelledby="paytable-title">
-      <h2 id="paytable-title">Výherná tabuľka</h2>
-      <table>
-        <tbody>
+      <!-- Výplatná tabuľka na hornom skle -->
+      <section class="paytable" aria-label="Výplatná tabuľka">
+        <h2>Výplaty · násobok stávky</h2>
+        <ul>
           @for (row of paytable(); track row.symbol) {
-            <tr>
-              <td class="combo">{{ row.symbol }}{{ row.symbol }}{{ row.symbol }}</td>
-              <td>× {{ row.multiplier }}</td>
-            </tr>
+            <li [class.lit]="lastWin() > 0 && lastOutcome()?.line?.[0] === row.symbol">
+              <span class="syms" [attr.aria-label]="'3× ' + row.symbol">{{ row.symbol }}{{ row.symbol }}{{ row.symbol }}</span>
+              <b>{{ row.triple }}</b>
+              <span class="syms" [attr.aria-label]="'2× ' + row.symbol">{{ row.symbol }}{{ row.symbol }}</span>
+              <b>{{ row.pair || '–' }}</b>
+            </li>
           }
-          <tr>
-            <td class="combo small">Dva rovnaké</td>
-            <td>{{ pairMultiplier() > 0 ? '× ' + pairMultiplier() : 'nič' }}</td>
-          </tr>
-        </tbody>
-      </table>
-      <p class="note">Výhra = stávka × násobok (zaokrúhlené nadol).</p>
-    </aside>
+        </ul>
+      </section>
+
+      <!-- Valce za chrómovým rámom -->
+      <div class="bezel">
+        <div class="window">
+          @for (reel of reels(); track $index; let r = $index) {
+            <div class="reel">
+              <div
+                class="strip"
+                [class.blur]="reel.phase === 'rolling'"
+                [style.transform]="stripTransform(reel)"
+                [style.transition-duration.ms]="reel.phase === 'rolling' ? reel.durationMs : 0"
+              >
+                @for (symbol of reel.symbols; track $index; let row = $index) {
+                  <div class="cell" [class.hit]="isWinningCell(r, row)">
+                    <span>{{ symbol }}</span>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+          <div class="payline" aria-hidden="true"></div>
+          <div class="glass" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <p class="ticker" [class.win]="lastWin() > 0" aria-live="polite">{{ message() }}</p>
+
+      <!-- Počítadlá -->
+      <div class="meters">
+        <div class="meter">
+          <span>Kredit</span>
+          <output>{{ wallet.balance() }}</output>
+        </div>
+        <div class="meter">
+          <span>Stávka</span>
+          <output>{{ bet() }}</output>
+        </div>
+        <div class="meter" [class.flash]="lastWin() > 0">
+          <span>Výhra</span>
+          <output>{{ lastWin() }}</output>
+        </div>
+      </div>
+
+      <!-- Panel s tlačidlami -->
+      <div class="deck">
+        <button type="button" class="key" (click)="changeBet(-m.minBet)" [disabled]="spinning() || bet() <= m.minBet">
+          Stávka<br />−
+        </button>
+        <button type="button" class="key" (click)="changeBet(m.minBet)" [disabled]="spinning() || bet() >= m.maxBet">
+          Stávka<br />+
+        </button>
+        <button type="button" class="key" (click)="setBet(m.maxBet)" [disabled]="spinning() || bet() === m.maxBet">
+          Max<br />stávka
+        </button>
+        <button type="button" class="key spin-key" (click)="spin()" [disabled]="!canSpin()">Toč</button>
+
+        @if (!spinning() && !wallet.canAfford(bet())) {
+          <button type="button" class="key refill" (click)="wallet.reset()">Doplniť kredity na 1000</button>
+        }
+      </div>
+
+      <!-- Spodné sklo s motívom -->
+      <div class="belly" aria-hidden="true">
+        <span class="belly-sym">{{ m.symbols[5] }}</span>
+        <span class="belly-text">až ×{{ par()?.maxMultiplier }}</span>
+        <span class="belly-sym flip">{{ m.symbols[4] }}</span>
+      </div>
+      <div class="tray" aria-hidden="true"></div>
+    </div>
+
+    <button
+      type="button"
+      class="lever"
+      [class.pulled]="leverPulled()"
+      (click)="pullLever()"
+      [disabled]="!canSpin()"
+      aria-label="Potiahnuť páku"
+    >
+      <span class="arm"><span class="rod"></span><span class="knob"></span></span>
+      <span class="mount"></span>
+    </button>
   </div>
+
+  <p class="hint">Medzerník = Toč</p>
+
+  <!-- Technický list (PAR sheet) -->
+  @if (par(); as p) {
+    <section class="plate par" aria-labelledby="par-title">
+      <header class="par-head">
+        <h2 id="par-title">Technický list automatu (PAR sheet)</h2>
+        <span>{{ m.name }} · volatilita {{ volatilityLabels[m.volatility] }}</span>
+      </header>
+
+      <dl class="par-stats">
+        <div><dt>RTP</dt><dd>{{ p.rtp * 100 | number: '1.2-2' }} %</dd></div>
+        <div><dt>Výhra padne</dt><dd>1 z {{ 1 / p.hitFrequency | number: '1.1-1' }}</dd></div>
+        <div><dt>Volatilita</dt><dd>σ = {{ p.standardDeviation | number: '1.2-2' }}</dd></div>
+        <div><dt>Kombinácií zastávok</dt><dd>{{ p.totalCombinations | number }}</dd></div>
+      </dl>
+
+      <div class="table-wrap">
+        <table class="ledger">
+          <thead>
+            <tr>
+              <th scope="col">Symbol</th>
+              <th scope="col" class="num">Valec 1</th>
+              <th scope="col" class="num">Valec 2</th>
+              <th scope="col" class="num">Valec 3</th>
+              <th scope="col" class="num">3 rovnaké</th>
+              <th scope="col" class="num">2 zľava</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of paytable(); track row.symbol) {
+              <tr>
+                <td class="sym">{{ row.symbol }}</td>
+                @for (count of row.counts; track $index) {
+                  <td class="num">{{ count }}/{{ p.reelLengths[$index] }}</td>
+                }
+                <td class="num">×{{ row.triple }}</td>
+                <td class="num">{{ row.pair ? '×' + row.pair : '–' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <p class="formula">P(a, b, c) = n₁(a)/L₁ · n₂(b)/L₂ · n₃(c)/L₃ &nbsp;&nbsp; RTP = Σ P · výplata</p>
+      <p class="muted">
+        n je počet výskytov symbolu na páse valca, L dĺžka pásu. Platí iba stredná čiara zľava doprava.
+        Zastávky valcov vyberá kryptografický generátor náhodných čísel.
+      </p>
+    </section>
+  }
 } @else {
-  <h1>Automat sa nenašiel</h1>
-  <p>Automat s číslom „{{ id() }}“ neexistuje.</p>
-  <a routerLink="/automaty">← Späť na zoznam automatov</a>
+  <div class="plate missing">
+    <h1>Automat sa nenašiel</h1>
+    <p class="muted">Automat s číslom „{{ id() }}“ neexistuje.</p>
+    <a class="btn gold" routerLink="/automaty">Späť do sály</a>
+  </div>
 }

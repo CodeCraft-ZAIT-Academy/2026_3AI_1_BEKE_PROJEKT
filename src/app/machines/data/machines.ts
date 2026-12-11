@@ -1,40 +1,100 @@
 import { Machine } from '../models/machine';
 
+/**
+ * Pásy valcov a výplatné tabuľky boli vyladené tak, aby automat vracal 95,5 – 96,6 % stávok (RTP),
+ * podobne ako skutočné automaty. Presné hodnoty počíta `computeParSheet` v slot-engine.ts.
+ */
 export const MACHINES: Machine[] = [
   {
     id: 1,
     name: 'Ovocná klasika',
     theme: 'Tradičný automat s ovocím a sedmičkami.',
     symbols: ['🍒', '🍋', '🍊', '🍉', '🔔', '7️⃣'],
+    reels: [
+      [7, 7, 7, 3, 3, 2],
+      [7, 7, 7, 3, 3, 3],
+      [9, 8, 6, 3, 2, 1],
+    ],
+    paytable: [
+      { pair: 1, triple: 5 },
+      { pair: 2, triple: 8 },
+      { pair: 3, triple: 15 },
+      { pair: 4, triple: 30 },
+      { pair: 8, triple: 60 },
+      { pair: 15, triple: 150 },
+    ],
     minBet: 1,
     maxBet: 20,
     volatility: 'low',
+    colors: { from: '#8c1428', to: '#2a0610', accent: '#ffcf4a' },
   },
   {
     id: 2,
     name: 'Zlatý faraón',
     theme: 'Poklady starovekého Egypta.',
-    symbols: ['🐍', '🦂', '🏺', '👁️', '🪲', '👑'],
+    symbols: ['🐍', '🦂', '🏺', '🪲', '👁️', '👑'],
+    reels: [
+      [9, 8, 8, 5, 3, 1],
+      [8, 8, 8, 6, 2, 2],
+      [10, 8, 7, 4, 1, 1],
+    ],
+    paytable: [
+      { pair: 1, triple: 6 },
+      { pair: 1, triple: 10 },
+      { pair: 2, triple: 20 },
+      { pair: 3, triple: 40 },
+      { pair: 5, triple: 100 },
+      { pair: 10, triple: 300 },
+    ],
     minBet: 2,
     maxBet: 50,
     volatility: 'medium',
+    colors: { from: '#8a560c', to: '#1f1203', accent: '#ffd166' },
   },
   {
     id: 3,
     name: 'Diamantová baňa',
     theme: 'Kopanie drahokamov pre odvážnych.',
-    symbols: ['⛏️', '🪨', '💰', '💎', '🔶', '🔷'],
+    symbols: ['🪨', '⛏️', '💰', '🔷', '🔶', '💎'],
+    reels: [
+      [11, 9, 7, 3, 2, 1],
+      [11, 10, 6, 2, 1, 1],
+      [12, 11, 6, 3, 1, 1],
+    ],
+    paytable: [
+      { pair: 0, triple: 6 },
+      { pair: 0, triple: 12 },
+      { pair: 1, triple: 30 },
+      { pair: 2, triple: 75 },
+      { pair: 5, triple: 250 },
+      { pair: 10, triple: 1000 },
+    ],
     minBet: 5,
     maxBet: 100,
     volatility: 'high',
+    colors: { from: '#0d5566', to: '#02161c', accent: '#5ff2ff' },
   },
   {
     id: 4,
     name: 'Vesmírna jazda',
     theme: 'Let medzi planétami a hviezdami.',
-    symbols: ['🚀', '🪐', '🌙', '⭐', '👽', '☄️'],
+    symbols: ['☄️', '🌙', '🪐', '👽', '🚀', '⭐'],
+    reels: [
+      [9, 7, 7, 4, 2, 1],
+      [9, 8, 7, 3, 3, 1],
+      [10, 9, 6, 2, 2, 1],
+    ],
+    paytable: [
+      { pair: 1, triple: 5 },
+      { pair: 1, triple: 10 },
+      { pair: 2, triple: 25 },
+      { pair: 3, triple: 50 },
+      { pair: 6, triple: 120 },
+      { pair: 12, triple: 250 },
+    ],
     minBet: 1,
     maxBet: 30,
     volatility: 'medium',
+    colors: { from: '#45208c', to: '#0c0520', accent: '#c18bff' },
   },
 ];

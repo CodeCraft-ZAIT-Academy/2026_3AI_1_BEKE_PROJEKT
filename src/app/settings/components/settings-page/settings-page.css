@@ -1,0 +1,81 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding-top: 1.6rem;
+}
+
+/* skrutky v rohoch servisného štítku */
+.card::before,
+.card::after {
+  content: '';
+  position: absolute;
+  top: 0.6rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff, #9a9da3 60%, #5b5f66);
+}
+
+.card::before {
+  left: 0.6rem;
+}
+
+.card::after {
+  right: 0.6rem;
+}
+
+.card.danger {
+  box-shadow:
+    inset 0 0 0 3px var(--red),
+    0 3px 0 #d8ccb0,
+    0 14px 28px rgb(0 0 0 / 0.4);
+}
+
+.icon {
+  font-size: 2.2rem;
+}
+
+.card h2 {
+  font: 400 1.3rem var(--sign);
+  color: var(--ink);
+}
+
+.card p {
+  flex: 1;
+  margin: 0 0 0.9rem;
+  color: var(--ink-soft);
+}
+
+.confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.confirm span {
+  width: 100%;
+  font-weight: 700;
+  color: var(--red);
+}
+
+.message {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.4rem 0.9rem;
+  font: 1.4rem var(--digits);
+  color: var(--led-green);
+  text-shadow: 0 0 6px rgb(67 240 107 / 0.6);
+  border-radius: 6px;
+  background: #0b0605;
+  box-shadow: inset 0 2px 6px #000;
+}

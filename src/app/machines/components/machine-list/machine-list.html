@@ -1,34 +1,43 @@
-<h1>Automaty</h1>
-<p class="intro">Vyber si automat a zatoč. Hráš len o virtuálne kredity.</p>
+<header class="page-head">
+  <h1 class="page-title">Herná sála</h1>
+  <p>Vyber si automat. Každý má vlastné pásy valcov a overiteľné RTP. Hrá sa len o virtuálne kredity.</p>
+</header>
 
-<ul class="grid">
-  @for (machine of machines(); track machine.id) {
+<ul class="floor">
+  @for (card of cards(); track card.machine.id) {
+    @let m = card.machine;
     <li>
-      <a class="card" [routerLink]="['/automat', machine.id]">
-        <div class="symbols">
-          @for (symbol of machine.symbols.slice(0, 3); track $index) {
-            <span>{{ symbol }}</span>
-          }
+      <a
+        class="cabinet"
+        [routerLink]="['/automat', m.id]"
+        [style.--from]="m.colors.from"
+        [style.--to]="m.colors.to"
+      >
+        <div class="topper">
+          <span class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <h2>{{ m.name }}</h2>
         </div>
-        <h2>{{ machine.name }}</h2>
-        <p class="theme">{{ machine.theme }}</p>
-        <dl>
-          <div>
-            <dt>Stávka</dt>
-            <dd>{{ machine.minBet }} – {{ machine.maxBet }} kr.</dd>
-          </div>
-          <div>
-            <dt>Volatilita</dt>
-            <dd>
-              <span class="badge" [class]="machine.volatility">
-                {{ volatilityLabel[machine.volatility] }}
-              </span>
-            </dd>
-          </div>
+
+        <div class="window" aria-hidden="true">
+          <span>{{ m.symbols[3] }}</span>
+          <span>{{ m.symbols[5] }}</span>
+          <span>{{ m.symbols[4] }}</span>
+          <i class="line"></i>
+        </div>
+
+        <dl class="plaque">
+          <div><dt>Stávka</dt><dd>{{ m.minBet }}–{{ m.maxBet }}</dd></div>
+          <div><dt>RTP</dt><dd>{{ card.par.rtp * 100 | number: '1.1-1' }} %</dd></div>
+          <div><dt>Volatilita</dt><dd>{{ volatilityLabels[m.volatility] }}</dd></div>
         </dl>
+
+        <div class="belly">
+          <span class="theme">{{ m.theme }}</span>
+          <span class="top-win">až ×{{ card.par.maxMultiplier }}</span>
+        </div>
+
+        <span class="play">Hrať</span>
       </a>
     </li>
-  } @empty {
-    <li class="empty">Žiadne automaty nie sú k dispozícii.</li>
   }
 </ul>

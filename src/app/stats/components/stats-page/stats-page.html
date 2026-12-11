@@ -1,1 +1,76 @@
-<p>stats-page works!</p>
+<header class="page-head">
+  <h1 class="page-title">Štatistiky</h1>
+  <p>Ako sa ti darí v porovnaní s matematikou automatov.</p>
+</header>
+
+@if (overall().spins > 0) {
+  @let o = overall();
+  <ul class="tiles">
+    <li class="tile hero" [class.up]="o.net > 0" [class.down]="o.net < 0">
+      <span class="label">Bilancia</span>
+      <span class="led big">{{ o.net > 0 ? '+' : '' }}{{ o.net }}</span>
+      <span class="sub">vsadené {{ o.totalBet }} · vyhraté {{ o.totalWin }}</span>
+    </li>
+    <li class="tile">
+      <span class="label">Spinov</span>
+      <span class="led">{{ o.spins }}</span>
+    </li>
+    <li class="tile">
+      <span class="label">Tvoje RTP</span>
+      <span class="led">{{ o.returnPercent | number: '1.0-1' }} %</span>
+    </li>
+    <li class="tile">
+      <span class="label">Výherné spiny</span>
+      <span class="led">{{ o.winRatePercent | number: '1.0-1' }} %</span>
+    </li>
+    <li class="tile">
+      <span class="label">Najväčšia výhra</span>
+      <span class="led">{{ o.biggestWin }}</span>
+    </li>
+  </ul>
+
+  <h2 class="section-title">Podľa automatov</h2>
+  <div class="plate table-wrap">
+    <table class="ledger">
+      <thead>
+        <tr>
+          <th scope="col">Automat</th>
+          <th scope="col" class="num">Spinov</th>
+          <th scope="col" class="num">Vsadené</th>
+          <th scope="col" class="num">Vyhraté</th>
+          <th scope="col" class="num">Bilancia</th>
+          <th scope="col" class="num">Tvoje RTP</th>
+          <th scope="col" class="num">Teoretické RTP</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of perMachine(); track row.machine.id) {
+          <tr>
+            <td>
+              <a class="machine" [routerLink]="['/automat', row.machine.id]">
+                <span aria-hidden="true">{{ row.machine.symbols[5] }}</span>{{ row.machine.name }}
+              </a>
+            </td>
+            <td class="num">{{ row.summary.spins }}</td>
+            <td class="num">{{ row.summary.totalBet }}</td>
+            <td class="num">{{ row.summary.totalWin }}</td>
+            <td class="num" [class.plus]="row.summary.net > 0" [class.minus]="row.summary.net < 0">
+              {{ row.summary.net > 0 ? '+' : '' }}{{ row.summary.net }}
+            </td>
+            <td class="num">{{ row.summary.returnPercent | number: '1.0-1' }} %</td>
+            <td class="num muted">{{ row.theoreticalRtp * 100 | number: '1.1-1' }} %</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="muted note">
+    Teoretické RTP platí pri veľmi veľkom počte spinov. Pri pár desiatkach spinov sa tvoje číslo môže od neho výrazne líšiť.
+  </p>
+} @else {
+  <div class="plate empty">
+    <span class="empty-icon" aria-hidden="true">📊</span>
+    <p>Štatistiky sa zobrazia po prvom spine.</p>
+    <a class="btn gold" routerLink="/automaty">Vybrať automat</a>
+  </div>
+}

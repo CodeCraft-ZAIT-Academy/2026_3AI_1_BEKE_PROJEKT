@@ -1,0 +1,87 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.toolbar label span {
+  font: 700 0.8rem var(--ui);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e2cdb3;
+}
+
+.count {
+  padding: 0.25rem 0.75rem;
+  font: 700 0.75rem var(--ui);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #bfa98a;
+  border-radius: 6px;
+  background: #0b0605;
+  box-shadow: inset 0 2px 6px #000, 0 0 0 2px #6d5640;
+}
+
+.count .led {
+  font-size: 1.6rem;
+  margin-right: 0.3rem;
+}
+
+/* Výpis ako páska z tlačiarne */
+.table-wrap {
+  overflow-x: auto;
+  border-top: 10px solid transparent;
+  border-image: repeating-linear-gradient(90deg, var(--paper) 0 10px, transparent 10px 20px) 10;
+}
+
+.date {
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+
+.line {
+  white-space: nowrap;
+}
+
+.line span {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-right: 2px;
+  font-size: 1.15rem;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #e3d7b9, #fffaf0 35%, #fffaf0 65%, #e3d7b9);
+  box-shadow: inset 0 0 0 1px #cbbd9c;
+}
+
+tr.won td {
+  background: #fff1b8;
+}
+
+tr.won .win {
+  font-weight: 700;
+}
+
+.empty {
+  max-width: 460px;
+  margin: 2rem auto;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 3.5rem;
+}
+
+.empty p {
+  margin: 0.5rem 0 1.25rem;
+}

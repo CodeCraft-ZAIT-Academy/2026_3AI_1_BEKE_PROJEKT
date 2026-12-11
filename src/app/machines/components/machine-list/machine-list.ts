@@ -1,20 +1,22 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
+import { DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MachineService } from '../../services/machine.service';
-import { Volatility } from '../../models/machine';
+import { VOLATILITY_LABELS } from '../../models/machine';
+import { computeParSheet } from '../../engine/slot-engine';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, DecimalPipe],
   selector: 'app-machine-list',
   styleUrl: './machine-list.css',
   templateUrl: './machine-list.html',
 })
 export class MachineList {
-  protected readonly machines = inject(MachineService).all;
+  private readonly machineService = inject(MachineService);
 
-  protected readonly volatilityLabel: Record<Volatility, string> = {
-    low: 'Nízka',
-    medium: 'Stredná',
-    high: 'Vysoká',
-  };
+  protected readonly volatilityLabels = VOLATILITY_LABELS;
+
+  protected readonly cards = computed(() =>
+    this.machineService.all().map((machine) => ({ machine, par: computeParSheet(machine) })),
+  );
 }

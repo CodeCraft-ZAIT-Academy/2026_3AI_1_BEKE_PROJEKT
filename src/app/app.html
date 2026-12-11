@@ -1,14 +1,26 @@
 <header class="topbar">
-  <a class="logo" routerLink="/">🎰 Lucky Reels</a>
-  <div class="credits" aria-label="Zostatok kreditov">💰 <strong>{{ balance() }}</strong> kr.</div>
-  <nav>
-    <a routerLink="/automaty" routerLinkActive="active">Automaty</a>
-    <a routerLink="/historia" routerLinkActive="active">História</a>
-    <a routerLink="/statistiky" routerLinkActive="active">Štatistiky</a>
-    <a routerLink="/nastavenia" routerLinkActive="active">Nastavenia</a>
-  </nav>
+  <div class="topbar-inner">
+    <a class="logo" routerLink="/" aria-label="Lucky Reels – domov">
+      <span class="logo-seven" aria-hidden="true">7</span>
+      <span class="logo-text">Lucky Reels</span>
+    </a>
+
+    <nav aria-label="Hlavná navigácia">
+      <a routerLink="/automaty" routerLinkActive="active">Herná sála</a>
+      <a routerLink="/historia" routerLinkActive="active">História</a>
+      <a routerLink="/statistiky" routerLinkActive="active">Štatistiky</a>
+      <a routerLink="/nastavenia" routerLinkActive="active">Nastavenia</a>
+    </nav>
+
+    <div class="wallet" aria-label="Zostatok kreditov">
+      <span>Kredit</span>
+      <output class="led">{{ balance() }}</output>
+    </div>
+  </div>
 </header>
 
 <main>
   <router-outlet />
 </main>
+
+<footer class="foot">Hrá sa len o virtuálne kredity bez skutočnej hodnoty.</footer>

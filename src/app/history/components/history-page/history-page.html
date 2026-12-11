@@ -1,1 +1,62 @@
-<p>history-page works!</p>
+<header class="page-head">
+  <h1 class="page-title">História</h1>
+  <p>Každé zatočenie, ktoré si odohral.</p>
+</header>
+
+@if (hasAnySpins()) {
+  <div class="toolbar">
+    <label>
+      <span>Automat</span>
+      <select (change)="onFilterChange($event)">
+        <option value="0">Všetky</option>
+        @for (machine of machines(); track machine.id) {
+          <option [value]="machine.id">{{ machine.name }}</option>
+        }
+      </select>
+    </label>
+    <span class="count"><span class="led">{{ spins().length }}</span> spinov</span>
+  </div>
+
+  <div class="plate table-wrap">
+    <table class="ledger">
+      <thead>
+        <tr>
+          <th scope="col">Čas</th>
+          <th scope="col">Automat</th>
+          <th scope="col">Čiara</th>
+          <th scope="col" class="num">Stávka</th>
+          <th scope="col" class="num">Výhra</th>
+          <th scope="col" class="num">Bilancia</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (spin of spins(); track spin.id) {
+          <tr [class.won]="spin.win > 0">
+            <td class="date">{{ spin.date | date: 'd. M. HH:mm:ss' }}</td>
+            <td>{{ machineName(spin.machineId) }}</td>
+            <td class="line">
+              @for (symbol of spin.result; track $index) {
+                <span>{{ symbol }}</span>
+              }
+            </td>
+            <td class="num">{{ spin.bet }}</td>
+            <td class="num win">{{ spin.win || '–' }}</td>
+            <td class="num" [class.plus]="spin.win > spin.bet" [class.minus]="spin.win < spin.bet">
+              {{ spin.win - spin.bet > 0 ? '+' : '' }}{{ spin.win - spin.bet }}
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="muted">Na tomto automate si ešte nehral.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <div class="plate empty">
+    <span class="empty-icon" aria-hidden="true">🎰</span>
+    <p>Zatiaľ si neodohral žiadny spin.</p>
+    <a class="btn gold" routerLink="/automaty">Vybrať automat</a>
+  </div>
+}

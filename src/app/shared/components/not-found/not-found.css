@@ -1,0 +1,39 @@
+.wrap {
+  max-width: 480px;
+  margin: 3rem auto;
+  text-align: center;
+}
+
+.reels {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  width: max-content;
+  margin: 0 auto 1.25rem;
+  padding: 6px;
+  border-radius: 6px;
+  background: #111;
+  box-shadow: 0 0 0 6px #c4c7cc;
+}
+
+.reels span {
+  display: grid;
+  place-items: center;
+  width: 4.2rem;
+  height: 5.4rem;
+  font: 400 2.8rem var(--sign);
+  color: var(--red);
+  border-radius: 3px;
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / 0.45), transparent 30%, transparent 70%, rgb(0 0 0 / 0.45)),
+    linear-gradient(90deg, #cfc4a8, #fffaf0 28%, #fffaf0 72%, #cfc4a8);
+}
+
+h1.page-title {
+  color: var(--ink);
+  text-shadow: none;
+}
+
+p {
+  color: var(--ink-soft);
+}
