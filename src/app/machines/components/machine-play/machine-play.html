@@ -1,1 +1,83 @@
-<p>Automat č. {{ id() }}</p>
+@if (machine(); as m) {
+  <a class="back" routerLink="/automaty">← Späť na automaty</a>
+
+  <div class="layout">
+    <section class="cabinet" aria-labelledby="machine-title">
+      <h1 id="machine-title">{{ m.name }}</h1>
+      <p class="theme">{{ m.theme }}</p>
+
+      <div class="reels" [class.win]="(lastOutcome()?.win ?? 0) > 0" aria-live="polite">
+        @for (symbol of reels(); track $index) {
+          <div class="reel" [class.rolling]="spinning() && $index >= stoppedReels()">
+            {{ symbol }}
+          </div>
+        }
+      </div>
+
+      <p class="message" aria-live="polite">
+        @if (spinning()) {
+          Točí sa…
+        } @else if (lastOutcome(); as o) {
+          @if (o.kind === 'triple') {
+            🎉 Tri rovnaké! Výhra <strong>{{ o.win }} kr.</strong>
+          } @else if (o.kind === 'pair') {
+            Dva rovnaké, výhra <strong>{{ o.win }} kr.</strong>
+          } @else {
+            Tentoraz nič. Skús znova!
+          }
+        } @else {
+          Nastav stávku a zatoč.
+        }
+      </p>
+
+      <div class="controls">
+        <div class="bet">
+          <span class="label">Stávka</span>
+          <div class="bet-row">
+            <button type="button" (click)="changeBet(-1)" [disabled]="spinning() || bet() <= m.minBet" aria-label="Znížiť stávku">−</button>
+            <output>{{ bet() }} kr.</output>
+            <button type="button" (click)="changeBet(1)" [disabled]="spinning() || bet() >= m.maxBet" aria-label="Zvýšiť stávku">+</button>
+          </div>
+          <div class="presets">
+            <button type="button" (click)="setBet(m.minBet)" [disabled]="spinning()">Min</button>
+            <button type="button" (click)="setBet(m.maxBet)" [disabled]="spinning()">Max</button>
+          </div>
+        </div>
+
+        <button type="button" class="spin" (click)="spin()" [disabled]="!canSpin()">
+          {{ spinning() ? 'Točí sa…' : 'Zatočiť' }}
+        </button>
+      </div>
+
+      @if (!spinning() && !wallet.canAfford(bet())) {
+        <div class="broke">
+          <p>Na túto stávku nemáš dosť kreditov.</p>
+          <button type="button" (click)="wallet.reset()">Doplniť na 1000 kr.</button>
+        </div>
+      }
+    </section>
+
+    <aside class="paytable" aria-labelledby="paytable-title">
+      <h2 id="paytable-title">Výherná tabuľka</h2>
+      <table>
+        <tbody>
+          @for (row of paytable(); track row.symbol) {
+            <tr>
+              <td class="combo">{{ row.symbol }}{{ row.symbol }}{{ row.symbol }}</td>
+              <td>× {{ row.multiplier }}</td>
+            </tr>
+          }
+          <tr>
+            <td class="combo small">Dva rovnaké</td>
+            <td>{{ pairMultiplier() > 0 ? '× ' + pairMultiplier() : 'nič' }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note">Výhra = stávka × násobok (zaokrúhlené nadol).</p>
+    </aside>
+  </div>
+} @else {
+  <h1>Automat sa nenašiel</h1>
+  <p>Automat s číslom „{{ id() }}“ neexistuje.</p>
+  <a routerLink="/automaty">← Späť na zoznam automatov</a>
+}

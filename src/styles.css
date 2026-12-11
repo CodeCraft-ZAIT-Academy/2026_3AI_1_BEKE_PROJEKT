@@ -1,1 +1,32 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --bg: #12101c;
+  --surface: #1d1a2b;
+  --border: #2f2a45;
+  --text: #f1eefc;
+  --text-muted: #a49fbf;
+  --accent: #f5b840;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+}
+
+a {
+  color: var(--accent);
+}

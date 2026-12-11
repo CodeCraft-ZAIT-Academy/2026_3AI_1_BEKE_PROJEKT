@@ -1,9 +1,13 @@
-<nav>
-  <a routerLink="/automaty" routerLinkActive="active">Automaty</a>
-  <a routerLink="/historia" routerLinkActive="active">História</a>
-  <a routerLink="/statistiky" routerLinkActive="active">Štatistiky</a>
-  <a routerLink="/nastavenia" routerLinkActive="active">Nastavenia</a>
-</nav>
+<header class="topbar">
+  <a class="logo" routerLink="/">🎰 Lucky Reels</a>
+  <div class="credits" aria-label="Zostatok kreditov">💰 <strong>{{ balance() }}</strong> kr.</div>
+  <nav>
+    <a routerLink="/automaty" routerLinkActive="active">Automaty</a>
+    <a routerLink="/historia" routerLinkActive="active">História</a>
+    <a routerLink="/statistiky" routerLinkActive="active">Štatistiky</a>
+    <a routerLink="/nastavenia" routerLinkActive="active">Nastavenia</a>
+  </nav>
+</header>
 
 <main>
   <router-outlet />
